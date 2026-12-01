@@ -1,7 +1,7 @@
 # MAURC open data
 
 Datasets from the published research of the MAFLO African Urban Research Center (MAURC), Accra, Ghana.
-Each folder holds the data as CSV files and a codebook (`README.txt`) with variable definitions, sources and licences.
+Each folder holds the data as CSV files (the urban areas panel is zipped) and a codebook (`README.txt`) with variable definitions, sources and licences.
 
 | Dataset | Coverage | Licence | From |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Each folder holds the data as CSV files and a codebook (`README.txt`) with varia
 ## How to cite
 
 Cite the dataset and the paper it comes from. The citation for each dataset is in its codebook.
-Once a release is archived on Zenodo, use its DOI.
+All three datasets are archived on Zenodo: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24715795.svg)](https://doi.org/10.5281/zenodo.24715795) (release v1.0).
 
 ## Licences
 
