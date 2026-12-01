@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite the dataset and the paper it comes from (see each folder's README.txt)."
+title: "MAURC open data"
+type: dataset
+authors:
+  - name: "MAFLO African Urban Research Center (MAURC)"
+  - family-names: "Appiah-Kubi"
+    given-names: "Michael Akwasi"
+version: "1.0"
+date-released: "2026-12-02"
+url: "https://www.maurc.net/data-tools"
+license: CC-BY-4.0

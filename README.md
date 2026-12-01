@@ -1,0 +1,25 @@
+# MAURC open data
+
+Datasets from the published research of the MAFLO African Urban Research Center (MAURC), Accra, Ghana.
+Each folder holds the data as CSV files and a codebook (`README.txt`) with variable definitions, sources and licences.
+
+| Dataset | Coverage | Licence | From |
+|---|---|---|---|
+| [African Urban Areas Panel](african-urban-areas/) | 7,549 urban areas, 43 countries, 2013 to 2021 | CC BY 4.0 | Appiah-Kubi and Gyambibi (2025), *Cities* 160, 105808 |
+| [Chinese Development Finance in Africa by Region](chinese-finance-adm1/) | 605 regions, 53 countries, 2000 to 2021 | ODC-By 1.0 | Built from AidData GCDF 3.0 |
+| [Coups in Africa, 1952 to 2023](coups/) | 45 countries | CC BY 4.0 | Powell and Thyne coup list, as used in Wang, Appiah-Kubi et al. (2027), *World Development* 209, 107553 |
+
+## How to cite
+
+Cite the dataset and the paper it comes from. The citation for each dataset is in its codebook.
+Once a release is archived on Zenodo, use its DOI.
+
+## Licences
+
+MAURC datasets are released under CC BY 4.0, except the Chinese finance file, which keeps the ODC-By 1.0 licence of its AidData source.
+The original sources keep their own licences, listed in each codebook.
+
+## Contact
+
+MAFLO African Urban Research Center (MAURC), Achimota-Ofankor, Accra, Ghana
+info@maurc.net · https://www.maurc.net/data-tools

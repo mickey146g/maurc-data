@@ -1,0 +1,14 @@
+{
+  "title": "MAURC open data: African urban areas, Chinese development finance by region, and coups in Africa",
+  "upload_type": "dataset",
+  "description": "Datasets from the published research of the MAFLO African Urban Research Center (MAURC), Accra, Ghana: (1) African Urban Areas Panel, population and night-time light for 7,549 Africapolis urban areas in 43 countries, 2013 to 2021; (2) Chinese development finance in Africa by first-level region and year, 2000 to 2021, built from AidData GCDF 3.0; (3) coups and coup attempts in 45 African countries, 1952 to 2023, from the Powell and Thyne list. Each folder contains CSV files and a codebook with sources and licences.",
+  "creators": [
+    {"name": "MAFLO African Urban Research Center (MAURC)"},
+    {"name": "Appiah-Kubi, Michael Akwasi", "affiliation": "MAFLO African Urban Research Center (MAURC)"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["Africa", "cities", "urbanization", "night-time lights", "Africapolis", "Chinese development finance", "coups"],
+  "related_identifiers": [
+    {"identifier": "https://www.maurc.net/data-tools", "relation": "isDocumentedBy", "resource_type": "other"}
+  ]
+}
