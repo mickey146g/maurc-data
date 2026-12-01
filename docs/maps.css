@@ -44,3 +44,8 @@ ol.top b{float:right;font-variant-numeric:tabular-nums;font-weight:600}
 .playrow{display:flex;gap:8px;align-items:center}
 .playrow input{flex:1}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 62vh}aside{border-right:0;border-top:1px solid var(--line);order:1}#map{order:0;height:62vh}header nav{margin-left:0}}
+
+.proj{font-size:12px;color:var(--ink,#1c1f3a);background:#fff4e8;border-left:3px solid #e07a1f;padding:8px 10px;margin:16px 0 0;border-radius:4px;line-height:1.45}
+.proj a{color:inherit}
+.hero .eqtag{display:inline-block;font-size:13px;color:#fff;background:rgba(240,124,27,.18);border:1px solid rgba(240,124,27,.6);border-radius:10px;padding:8px 14px;max-width:640px;margin-top:6px}
+.hero .eqtag a{color:#ffc58f}

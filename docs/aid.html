@@ -32,19 +32,21 @@
     <p class="small" id="bigL"></p>
     <p class="small" style="margin-top:14px" id="topL">Top regions</p>
     <ol class="top" id="top"></ol>
+    <p class="proj">Projection: Equal Earth, the equal-area world map endorsed by the UN General Assembly's <a href="https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map">"Correct the Map" resolution</a> (4 September 2026), so every country appears at its true relative size.</p>
     <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/chinese-finance-adm1">MAURC Chinese Development Finance in Africa by Region v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>, built from AidData's Global Chinese Development Finance Dataset 3.0 (ODC-By 1.0). Commitments are in constant 2021 US dollars, shared equally across the regions where a project is located. Only projects that can be placed in a region appear, about half of all African projects, so national programmes are missing.</div>
   </aside>
   <div id="map" role="region" aria-label="Map of Chinese finance by region"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="eqearth.js"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const usd=n=>n>=1e9?'$'+(n/1e9).toFixed(1)+'bn':n>=1e6?'$'+(n/1e6).toFixed(0)+'m':'$'+fmt(n);
-const map=L.map('map',{preferCanvas:true,zoomSnap:.5}).setView([3,18],3.5);
+const map=L.map('map',{crs:L.CRS.EqualEarth,preferCanvas:true,zoomSnap:.5}).setView([3,18],3.5);
 map.createPane('base');map.getPane('base').style.zIndex=250;
-map.attributionControl.addAttribution('Borders: Natural Earth');
+map.attributionControl.addAttribution('Borders: Natural Earth | Projection: Equal Earth');
 fetch('africa.json').then(x=>x.json()).then(g=>L.geoJSON(g,{pane:'base',renderer:L.svg({pane:'base'}),interactive:false,style:{color:'#b9bdd3',weight:.8,fillColor:'#ffffff',fillOpacity:1}}).addTo(map)).catch(()=>{});
 let R=[],Y=[],marks=[],m='usd',timer=null;
 const yr=document.getElementById('yr'),single=document.getElementById('single'),cty=document.getElementById('cty');

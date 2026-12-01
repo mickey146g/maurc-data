@@ -33,19 +33,21 @@
     <p class="small" id="bigL">urban areas shown</p>
     <p class="small" style="margin-top:14px">Largest by population 2021</p>
     <ol class="top" id="top"></ol>
+    <p class="proj">Projection: Equal Earth, the equal-area world map endorsed by the UN General Assembly's <a href="https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map">"Correct the Map" resolution</a> (4 September 2026), so every country appears at its true relative size.</p>
     <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/african-urban-areas">MAURC African Urban Areas Panel v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>. Built from Africapolis (OECD/SWAC), GHS-POP R2023A (EC JRC) and annual VIIRS night lights (Colorado School of Mines). Population counts everyone inside the Africapolis boundary, which can run well beyond the city proper. Paper: Appiah-Kubi and Gyambibi (2025), Cities 160, 105808.</div>
   </aside>
   <div id="map" role="region" aria-label="Map of African urban areas"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="eqearth.js"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n==null||isNaN(n)?'n/a':Math.round(n).toLocaleString('en-US');
 const COL=['#2b2f7a','#4f62b8','#8f9fd6','#f6b26b','#f07c1b'];
-const map=L.map('map',{preferCanvas:true,zoomSnap:.5,worldCopyJump:false}).setView([3,18],3.5);
+const map=L.map('map',{crs:L.CRS.EqualEarth,preferCanvas:true,zoomSnap:.5,worldCopyJump:false}).setView([3,18],3.5);
 map.createPane('base');map.getPane('base').style.zIndex=250;
-map.attributionControl.addAttribution('Borders: Natural Earth');
+map.attributionControl.addAttribution('Borders: Natural Earth | Projection: Equal Earth');
 fetch('africa.json').then(x=>x.json()).then(g=>L.geoJSON(g,{pane:'base',renderer:L.svg({pane:'base'}),interactive:false,style:{color:'#b9bdd3',weight:.8,fillColor:'#ffffff',fillOpacity:1}}).addTo(map)).catch(()=>{});
 let rows=[],names={},marks=[],brk=[],size='pop',maxPop=1,maxLight=1;
 const cls=v=>{let i=0;while(i<brk.length&&v>brk[i])i++;return i};

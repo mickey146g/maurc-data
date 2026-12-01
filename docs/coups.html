@@ -30,18 +30,20 @@
     <p class="small" id="bigL"></p>
     <p class="small" style="margin-top:14px">Most affected</p>
     <ol class="top" id="top"></ol>
+    <p class="proj">Projection: Equal Earth, the equal-area world map endorsed by the UN General Assembly's <a href="https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map">"Correct the Map" resolution</a> (4 September 2026), so every country appears at its true relative size.</p>
     <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/coups">MAURC Coups in Africa v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>, built from Powell and Thyne (2011), Global instances of coups, version 2024.10.30. Sudan's counts before 2011 cover today's South Sudan; Somalia's are shown over Somaliland too. Country borders: Natural Earth. The coup data feed our paper Wang, Appiah-Kubi et al. (2027), World Development 209, 107553.</div>
   </aside>
   <div id="map" role="region" aria-label="Map of coups in Africa"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="eqearth.js"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEC=['All years','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'];
 const COL=['#ffffff','#f9d4b0','#f5a865','#f07c1b','#b85400','#6e2f00'];
-const map=L.map('map',{zoomSnap:.5}).setView([3,18],3.5);
-map.attributionControl.addAttribution('Borders: Natural Earth');
+const map=L.map('map',{crs:L.CRS.EqualEarth,zoomSnap:.5}).setView([3,18],3.5);
+map.attributionControl.addAttribution('Borders: Natural Earth | Projection: Equal Earth');
 let C={},layer=null,k='t',timer=null;
 const dec=document.getElementById('dec');
 function count(n){const c=C[n];if(!c)return 0;const d=DEC[+dec.value];
