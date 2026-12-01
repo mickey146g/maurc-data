@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAURC Interactive Maps</title>
+<meta name="description" content="Interactive maps from MAURC open data: African urban areas, Chinese development finance by region, and coups in Africa.">
+<meta property="og:title" content="MAURC Interactive Maps">
+<meta property="og:description" content="Explore African cities, Chinese finance and coups on interactive maps built from MAURC open data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maps.css">
+<style>
+body{display:block;height:auto}
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 12px;max-width:18em}
+.hero p{color:#d9dbf5;max-width:40em;margin:0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--or)}
+.card svg{display:block;width:100%;height:auto;background:#14154a}
+.card div{padding:16px 18px 20px}
+.card h2{font-size:20px;margin:0 0 6px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card span{display:inline-block;margin-top:12px;font-weight:600;color:#c05a06}
+.foot{padding:0 max(5vw,16px) 40px;max-width:1240px;margin:0 auto;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://www.maurc.net/data-tools">MAURC <span>Data</span></a>
+  <nav><a href="index.html" aria-current="page">All maps</a><a href="cities.html">Urban areas</a><a href="aid.html">Chinese finance</a><a href="coups.html">Coups</a></nav>
+</header>
+<section class="hero">
+  <h1>Interactive maps from MAURC open data</h1>
+  <p>Explore the data behind our research on African cities, Chinese finance and coups. Every map is built from datasets you can download and cite.</p>
+</section>
+<main class="grid">
+  <a class="card" href="cities.html">
+    <svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#f07c1b"><circle cx="190" cy="34" r="12" opacity=".85"/><circle cx="120" cy="70" r="9" opacity=".8"/><circle cx="160" cy="92" r="10" opacity=".8"/><circle cx="96" cy="64" r="5"/><circle cx="210" cy="84" r="6"/><circle cx="178" cy="120" r="7" opacity=".8"/><circle cx="140" cy="56" r="3"/><circle cx="104" cy="80" r="3"/><circle cx="200" cy="60" r="4"/><circle cx="150" cy="110" r="3"/><circle cx="84" cy="70" r="2.5"/><circle cx="226" cy="70" r="3"/></g><g fill="#8f9fd6"><circle cx="130" cy="84" r="2"/><circle cx="170" cy="72" r="2"/><circle cx="186" cy="100" r="2"/><circle cx="112" cy="94" r="2"/><circle cx="214" cy="44" r="2"/></g></svg>
+    <div><h2>African urban areas</h2><p>7,549 urban areas in 43 countries, sized by population or night light. Search any city.</p><span>Open the map</span></div>
+  </a>
+  <a class="card" href="aid.html">
+    <svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#f07c1b" fill-opacity=".55" stroke="#ffb77a"><circle cx="150" cy="80" r="26"/><circle cx="196" cy="54" r="16"/><circle cx="108" cy="62" r="12"/><circle cx="176" cy="112" r="14"/><circle cx="226" cy="92" r="8"/><circle cx="92" cy="96" r="6"/></g><rect x="60" y="134" width="180" height="4" rx="2" fill="#4f62b8"/><circle cx="200" cy="136" r="7" fill="#fff"/></svg>
+    <div><h2>Chinese finance by region</h2><p>Where Chinese lenders and donors committed money, region by region, 2000 to 2021.</p><span>Open the map</span></div>
+  </a>
+  <a class="card" href="coups.html">
+    <svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="#14154a" stroke-width="2"><rect x="70" y="30" width="50" height="40" fill="#b85400"/><rect x="120" y="30" width="60" height="40" fill="#f5a865"/><rect x="180" y="30" width="50" height="40" fill="#f9d4b0"/><rect x="90" y="70" width="60" height="45" fill="#f07c1b"/><rect x="150" y="70" width="60" height="45" fill="#6e2f00"/><rect x="120" y="115" width="50" height="25" fill="#f9d4b0"/></g></svg>
+    <div><h2>Coups in Africa</h2><p>Successful coups and failed attempts in every country, decade by decade from the 1950s.</p><span>Open the map</span></div>
+  </a>
+</main>
+<p class="foot">Data: MAURC open data v1.0, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a> · <a href="https://github.com/mickey146g/maurc-data">download the datasets</a> · <a href="https://www.maurc.net/data-tools">maurc.net</a> · MAFLO African Urban Research Center, Accra · info@maurc.net</p>
+</body>
+</html>

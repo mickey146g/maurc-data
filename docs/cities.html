@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>African Urban Areas Map | MAURC</title>
+<meta name="description" content="Interactive map of 7,549 African urban areas: population and night-time light, 2015 and 2021. MAURC open data.">
+<meta property="og:title" content="African Urban Areas Map | MAURC">
+<meta property="og:description" content="Explore population and night-time light for 7,549 urban areas in 43 African countries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="maps.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://www.maurc.net/data-tools">MAURC <span>Data</span></a>
+  <nav><a href="index.html">All maps</a><a href="cities.html" aria-current="page">Urban areas</a><a href="aid.html">Chinese finance</a><a href="coups.html">Coups</a></nav>
+</header>
+<div class="app">
+  <aside>
+    <h1>7,549 African urban areas</h1>
+    <p class="lead">Every urban area in 43 countries, sized by population or night-time light. Colour shows night light per person, a rough guide to how much economic activity each resident has around them.</p>
+    <label class="f" for="cty">Country</label>
+    <select id="cty"><option value="">All of Africa</option></select>
+    <label class="f" for="q">Find an urban area</label>
+    <input id="q" type="search" placeholder="Type a name, e.g. Kumasi" autocomplete="off">
+    <ul class="results" id="res"></ul>
+    <label class="f">Size dots by</label>
+    <div class="seg" role="group" aria-label="Size dots by"><button type="button" data-size="pop" aria-pressed="true">Population 2021</button><button type="button" data-size="light" aria-pressed="false">Night light 2021</button></div>
+    <div class="legend" id="legend"></div>
+    <p class="big" id="bigN">7,549</p>
+    <p class="small" id="bigL">urban areas shown</p>
+    <p class="small" style="margin-top:14px">Largest by population 2021</p>
+    <ol class="top" id="top"></ol>
+    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/african-urban-areas">MAURC African Urban Areas Panel v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>. Built from Africapolis (OECD/SWAC), GHS-POP R2023A (EC JRC) and annual VIIRS night lights (Colorado School of Mines). Population counts everyone inside the Africapolis boundary, which can run well beyond the city proper. Paper: Appiah-Kubi and Gyambibi (2025), Cities 160, 105808.</div>
+  </aside>
+  <div id="map" role="region" aria-label="Map of African urban areas"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||isNaN(n)?'n/a':Math.round(n).toLocaleString('en-US');
+const COL=['#2b2f7a','#4f62b8','#8f9fd6','#f6b26b','#f07c1b'];
+const map=L.map('map',{preferCanvas:true,zoomSnap:.5,worldCopyJump:false}).setView([3,18],3.5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
+let rows=[],names={},marks=[],brk=[],size='pop',maxPop=1,maxLight=1;
+const cls=v=>{let i=0;while(i<brk.length&&v>brk[i])i++;return i};
+function radius(r){const z=map.getZoom();const k=Math.max(.7,(z-2.5)*.9);const v=size==='pop'?Math.sqrt(r.p21/maxPop):Math.sqrt(r.l21/maxLight);return Math.max(1.2,(2+26*v)*k*.55)}
+function popup(r){return `<h3>${esc(r.name)}</h3><div class="small">${esc(names[r.iso])}</div><table><tr><td>Population 2015</td><td class="n">${fmt(r.p15)}</td></tr><tr><td>Population 2021</td><td class="n">${fmt(r.p21)}</td></tr><tr><td>Night light 2021</td><td class="n">${fmt(r.l21)}</td></tr><tr><td>Light per 1,000 people</td><td class="n">${r.lpp.toFixed(1)}</td></tr><tr><td>Rank in country</td><td class="n">${fmt(r.rc)}</td></tr><tr><td>Rank in Africa</td><td class="n">${fmt(r.ra)}</td></tr></table>`}
+function legend(){
+  const lab=['Lowest fifth','','Middle fifth','','Highest fifth'];
+  document.getElementById('legend').innerHTML='<div class="small">Night light per 1,000 people, 2021</div>'+COL.map((c,i)=>`<div class="row"><i style="background:${c}"></i>${i===0?'below '+brk[0].toFixed(0):i===4?'above '+brk[3].toFixed(0):brk[i-1].toFixed(0)+' to '+brk[i].toFixed(0)}</div>`).join('');
+}
+function redraw(){for(const m of marks)m.setRadius(radius(m.r))}
+function filter(){
+  const iso=document.getElementById('cty').value;
+  let shown=0;
+  for(const m of marks){const on=!iso||m.r.iso===iso;m.setStyle({opacity:on?.9:.15,fillOpacity:on?.75:.08});if(on)shown++}
+  document.getElementById('bigN').textContent=fmt(shown);
+  document.getElementById('bigL').textContent=iso?`urban areas in ${names[iso]}`:'urban areas shown';
+  const list=rows.filter(r=>!iso||r.iso===iso).sort((a,b)=>b.p21-a.p21).slice(0,8);
+  document.getElementById('top').innerHTML=list.map((r,i)=>`<li><a href="#" data-i="${rows.indexOf(r)}">${esc(r.name)}</a><b>${(r.p21/1e6).toFixed(r.p21>=1e7?1:2)}m</b></li>`).join('');
+  if(iso){const b=L.latLngBounds(rows.filter(r=>r.iso===iso).map(r=>[r.lat,r.lon]));map.fitBounds(b.pad(.1),{maxZoom:8})}else map.setView([3,18],3.5);
+}
+function go(i){const r=rows[i];map.setView([r.lat,r.lon],Math.max(map.getZoom(),8));marks[i].openPopup()}
+fetch('cities.json').then(x=>x.json()).then(d=>{
+  names=d.countries;
+  rows=d.rows.map(a=>({name:a[0],iso:a[1],lon:a[2],lat:a[3],p15:a[4],p21:a[5],l13:a[6],l21:a[7],rc:a[9],ra:a[10],lpp:a[5]>0?1000*a[7]/a[5]:0}));
+  maxPop=Math.max(...rows.map(r=>r.p21));maxLight=Math.max(...rows.map(r=>r.l21));
+  const s=rows.map(r=>r.lpp).sort((a,b)=>a-b);brk=[.2,.4,.6,.8].map(p=>s[Math.floor(p*(s.length-1))]);
+  const order=rows.map((r,i)=>i).sort((a,b)=>rows[b].p21-rows[a].p21);
+  marks=new Array(rows.length);
+  for(const i of order){const r=rows[i];const c=COL[cls(r.lpp)];const m=L.circleMarker([r.lat,r.lon],{radius:radius(r),color:'#ffffff',weight:.6,fillColor:c,fillOpacity:.75,opacity:.9});m.r=r;m.bindPopup(()=>popup(r));m.addTo(map);marks[i]=m}
+  const sel=document.getElementById('cty');
+  sel.innerHTML+=Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1])).map(([i,n])=>`<option value="${esc(i)}">${esc(n)}</option>`).join('');
+  legend();filter();
+}).catch(()=>{document.getElementById('bigL').textContent='The data file could not be loaded.'});
+map.on('zoomend',redraw);
+document.getElementById('cty').addEventListener('change',filter);
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b));redraw()}));
+const q=document.getElementById('q'),res=document.getElementById('res');
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(t.length<2){res.innerHTML='';return}
+  const hit=rows.map((r,i)=>[r,i]).filter(([r])=>r.name.toLowerCase().includes(t)).sort((a,b)=>b[0].p21-a[0].p21).slice(0,8);
+  res.innerHTML=hit.length?hit.map(([r,i])=>`<li><button type="button" data-i="${i}">${esc(r.name)}, ${esc(names[r.iso])}</button></li>`).join(''):'<li><button type="button" disabled>No match</button></li>'});
+res.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;go(+b.dataset.i);res.innerHTML='';q.value=''});
+document.getElementById('top').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();go(+a.dataset.i)});
+}
+</script>
+</body>
+</html>

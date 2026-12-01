@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese Finance in Africa Map | MAURC</title>
+<meta name="description" content="Interactive map of Chinese development finance in Africa by region and year, 2000 to 2021. MAURC open data built from AidData GCDF 3.0.">
+<meta property="og:title" content="Chinese Finance in Africa Map | MAURC">
+<meta property="og:description" content="Where Chinese official lenders and donors put their money in Africa, region by region, 2000 to 2021.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="maps.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://www.maurc.net/data-tools">MAURC <span>Data</span></a>
+  <nav><a href="index.html">All maps</a><a href="cities.html">Urban areas</a><a href="aid.html" aria-current="page">Chinese finance</a><a href="coups.html">Coups</a></nav>
+</header>
+<div class="app">
+  <aside>
+    <h1>Chinese development finance in Africa, by region</h1>
+    <p class="lead">Each bubble is a province, state or region that received Chinese-financed projects. Move the slider to watch commitments build up from 2000 to 2021.</p>
+    <label class="f">Show</label>
+    <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="usd" aria-pressed="true">Commitments</button><button type="button" data-m="n" aria-pressed="false">Projects</button><button type="button" data-m="oda" aria-pressed="false">Aid-like</button></div>
+    <label class="f" for="yr">Up to year <b id="yrL">2021</b></label>
+    <div class="playrow"><input id="yr" type="range" min="2000" max="2021" step="1" value="2021"><button class="btn" id="play" type="button" aria-label="Play years 2000 to 2021">Play</button></div>
+    <label class="f"><input type="checkbox" id="single"> This year only</label>
+    <label class="f" for="cty">Country</label>
+    <select id="cty"><option value="">All of Africa</option></select>
+    <p class="big" id="big">-</p>
+    <p class="small" id="bigL"></p>
+    <p class="small" style="margin-top:14px" id="topL">Top regions</p>
+    <ol class="top" id="top"></ol>
+    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/chinese-finance-adm1">MAURC Chinese Development Finance in Africa by Region v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>, built from AidData's Global Chinese Development Finance Dataset 3.0 (ODC-By 1.0). Commitments are in constant 2021 US dollars, shared equally across the regions where a project is located. Only projects that can be placed in a region appear, about half of all African projects, so national programmes are missing.</div>
+  </aside>
+  <div id="map" role="region" aria-label="Map of Chinese finance by region"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const usd=n=>n>=1e9?'$'+(n/1e9).toFixed(1)+'bn':n>=1e6?'$'+(n/1e6).toFixed(0)+'m':'$'+fmt(n);
+const map=L.map('map',{preferCanvas:true,zoomSnap:.5}).setView([3,18],3.5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
+let R=[],Y=[],marks=[],m='usd',timer=null;
+const yr=document.getElementById('yr'),single=document.getElementById('single'),cty=document.getElementById('cty');
+const label={usd:'committed',n:'projects',oda:'aid-like projects'};
+function totals(){
+  const y=+yr.value,one=single.checked,t=R.map(()=>({usd:0,n:0,oda:0}));
+  for(const [i,yy,n,o,u] of Y){if(one?yy===y:yy<=y){t[i].usd+=u;t[i].n+=n;t[i].oda+=o}}
+  return t;
+}
+function val(x){return x[m]}
+function show(v){return m==='usd'?usd(v):fmt(v)}
+function draw(){
+  document.getElementById('yrL').textContent=yr.value;
+  const t=totals(),iso=cty.value;
+  const maxAll={usd:0,n:0,oda:0};
+  {const all=R.map(()=>({usd:0,n:0,oda:0}));for(const [i,yy,n,o,u] of Y){all[i].usd+=u;all[i].n+=n;all[i].oda+=o}for(const a of all)for(const k in maxAll)maxAll[k]=Math.max(maxAll[k],a[k])}
+  const z=map.getZoom(),k=Math.max(.8,(z-2.5)*.8);
+  let sum=0;
+  marks.forEach((mk,i)=>{const v=val(t[i]);const on=!iso||R[i].iso===iso;mk.t=t[i];
+    if(v<=0){mk.setStyle({opacity:0,fillOpacity:0});mk.setRadius(0);return}
+    if(on)sum+=v;
+    mk.setRadius(Math.max(2,30*k*Math.sqrt(v/maxAll[m])));
+    mk.setStyle({opacity:on?.9:.15,fillOpacity:on?.55:.06})});
+  document.getElementById('big').textContent=show(sum);
+  document.getElementById('bigL').textContent=`${label[m]} ${single.checked?'in '+yr.value:'from 2000 to '+yr.value}${iso?' in '+cty.options[cty.selectedIndex].text:' across Africa'}`;
+  const top=R.map((r,i)=>[r,val(t[i]),i]).filter(([r,v])=>v>0&&(!iso||r.iso===iso)).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  document.getElementById('top').innerHTML=top.length?top.map(([r,v,i])=>`<li><a href="#" data-i="${i}">${esc(r.name)}${iso?'':', '+esc(r.country)}</a><b>${show(v)}</b></li>`).join(''):'<li>None in this selection</li>';
+}
+function popup(i){const r=R[i],t=marks[i].t||{usd:0,n:0,oda:0};const one=single.checked;
+  return `<h3>${esc(r.name)}</h3><div class="small">${esc(r.country)} · ${one?yr.value:'2000 to '+yr.value}</div><table><tr><td>Commitments</td><td class="n">${usd(t.usd)}</td></tr><tr><td>Projects</td><td class="n">${fmt(t.n)}</td></tr><tr><td>Aid-like projects</td><td class="n">${fmt(t.oda)}</td></tr></table>`}
+fetch('aid.json').then(x=>x.json()).then(d=>{
+  R=d.regions.map(a=>({name:a[0],iso:a[1],country:a[2],lon:a[3],lat:a[4]}));Y=d.rows;
+  marks=R.map((r,i)=>{const mk=L.circleMarker([r.lat,r.lon],{radius:0,color:'#b85400',weight:1,fillColor:'#f07c1b',fillOpacity:.55});mk.bindPopup(()=>popup(i));mk.addTo(map);return mk});
+  const cs=[...new Map(R.map(r=>[r.iso,r.country])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+  cty.innerHTML+=cs.map(([i,n])=>`<option value="${esc(i)}">${esc(n)}</option>`).join('');
+  draw();
+}).catch(()=>{document.getElementById('bigL').textContent='The data file could not be loaded.'});
+yr.addEventListener('input',draw);single.addEventListener('change',draw);map.on('zoomend',draw);
+cty.addEventListener('change',()=>{draw();const iso=cty.value;if(iso){map.fitBounds(L.latLngBounds(R.filter(r=>r.iso===iso).map(r=>[r.lat,r.lon])).pad(.3),{maxZoom:7})}else map.setView([3,18],3.5)});
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{m=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+document.getElementById('play').addEventListener('click',e=>{const b=e.currentTarget;if(timer){clearInterval(timer);timer=null;b.textContent='Play';return}
+  if(+yr.value>=2021)yr.value=2000;b.textContent='Pause';draw();
+  timer=setInterval(()=>{if(+yr.value>=2021){clearInterval(timer);timer=null;b.textContent='Play';return}yr.value=+yr.value+1;draw()},700)});
+document.getElementById('top').addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();const i=+a.dataset.i;map.setView([R[i].lat,R[i].lon],Math.max(map.getZoom(),6));marks[i].openPopup()});
+}
+</script>
+</body>
+</html>
