@@ -22,7 +22,7 @@
     <h1>Coups in Africa, 1952 to 2023</h1>
     <p class="lead">Successful coups and failed attempts in every African country. Step through the decades to see the waves of the 1960s and the return of coups in the 2020s.</p>
     <label class="f">Count</label>
-    <div class="seg" role="group" aria-label="Count"><button type="button" data-k="t" aria-pressed="true">All attempts</button><button type="button" data-k="s" aria-pressed="false">Successful</button><button type="button" data-k="f" aria-pressed="false">Failed</button></div>
+    <div class="seg" role="group" aria-label="Count"><button type="button" data-k="t" aria-pressed="true">All</button><button type="button" data-k="s" aria-pressed="false">Successful</button><button type="button" data-k="f" aria-pressed="false">Failed</button></div>
     <label class="f" for="dec">Period <b id="decL">All years</b></label>
     <div class="playrow"><input id="dec" type="range" min="0" max="8" step="1" value="0"><button class="btn" id="play" type="button" aria-label="Play through the decades">Play</button></div>
     <div class="legend" id="legend"></div>
@@ -39,7 +39,7 @@
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEC=['All years','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'];
-const COL=['#eef0f5','#f9d4b0','#f5a865','#f07c1b','#b85400','#6e2f00'];
+const COL=['#ffffff','#f9d4b0','#f5a865','#f07c1b','#b85400','#6e2f00'];
 const map=L.map('map',{zoomSnap:.5}).setView([3,18],3.5);
 map.attributionControl.addAttribution('Borders: Natural Earth');
 let C={},layer=null,k='t',timer=null;
@@ -56,7 +56,7 @@ function popup(n){const c=C[n];if(!c)return `<h3>${esc(n)}</h3><div class="small
   return `<h3>${esc(c.label)}</h3><table><tr><td>Successful</td><td class="n">${c.s}</td></tr><tr><td>Failed</td><td class="n">${c.f}</td></tr><tr><td>First attempt</td><td class="n">${c.first}</td></tr><tr><td>Most recent</td><td class="n">${c.last}</td></tr>${rows}</table>`}
 function draw(){
   document.getElementById('decL').textContent=DEC[+dec.value];
-  if(layer)layer.setStyle(f=>({fillColor:color(count(f.properties.name)),fillOpacity:.9,color:'#ffffff',weight:1}));
+  if(layer)layer.setStyle(f=>({fillColor:color(count(f.properties.name)),fillOpacity:.9,color:'#a9adc6',weight:1}));
   legend();
   const seen=new Set(),list=[];let tot=0;
   for(const n in C){if(n==='Somaliland')continue;const v=count(n);tot+=v;if(v>0)list.push([C[n].label,v,n])}
@@ -68,8 +68,8 @@ function draw(){
 }
 Promise.all([fetch('africa.json').then(x=>x.json()),fetch('coups.json').then(x=>x.json())]).then(([g,c])=>{
   C=c;
-  layer=L.geoJSON(g,{style:f=>({fillColor:color(count(f.properties.name)),fillOpacity:.9,color:'#ffffff',weight:1}),
-    onEachFeature:(f,l)=>{l.bindPopup(()=>popup(f.properties.name));l.on('mouseover',()=>l.setStyle({weight:2.5,color:'#14154a'}));l.on('mouseout',()=>l.setStyle({weight:1,color:'#ffffff'}))}}).addTo(map);
+  layer=L.geoJSON(g,{style:f=>({fillColor:color(count(f.properties.name)),fillOpacity:.9,color:'#a9adc6',weight:1}),
+    onEachFeature:(f,l)=>{l.bindPopup(()=>popup(f.properties.name));l.on('mouseover',()=>l.setStyle({weight:2.5,color:'#14154a'}));l.on('mouseout',()=>l.setStyle({weight:1,color:'#a9adc6'}))}}).addTo(map);
   map.fitBounds(layer.getBounds(),{padding:[10,10]});
   draw();
 }).catch(()=>{document.getElementById('bigL').textContent='The data files could not be loaded.'});
