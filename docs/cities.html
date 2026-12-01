@@ -44,7 +44,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>n==null||isNaN(n)?'n/a':Math.round(n).toLocaleString('en-US');
 const COL=['#2b2f7a','#4f62b8','#8f9fd6','#f6b26b','#f07c1b'];
 const map=L.map('map',{preferCanvas:true,zoomSnap:.5,worldCopyJump:false}).setView([3,18],3.5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
+map.createPane('base');map.getPane('base').style.zIndex=250;
+map.attributionControl.addAttribution('Borders: Natural Earth');
+fetch('africa.json').then(x=>x.json()).then(g=>L.geoJSON(g,{pane:'base',renderer:L.svg({pane:'base'}),interactive:false,style:{color:'#b9bdd3',weight:.8,fillColor:'#ffffff',fillOpacity:1}}).addTo(map)).catch(()=>{});
 let rows=[],names={},marks=[],brk=[],size='pop',maxPop=1,maxLight=1;
 const cls=v=>{let i=0;while(i<brk.length&&v>brk[i])i++;return i};
 function radius(r){const z=map.getZoom();const k=Math.max(.7,(z-2.5)*.9);const v=size==='pop'?Math.sqrt(r.p21/maxPop):Math.sqrt(r.l21/maxLight);return Math.max(1.2,(2+26*v)*k*.55)}
