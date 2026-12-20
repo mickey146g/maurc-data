@@ -26,11 +26,16 @@ NOTES
   the countries and survey years in its sample, so its figures differ from these totals.
 
 HOW TO CITE
-MAURC (2026). Coups in Africa, 1952 to 2023, version 1.0. MAFLO African Urban Research Center, Accra.
+Please cite the dataset, the Powell and Thyne source, and the paper it comes from.
+Dataset:
+MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A., Wang, L., Amoah, J.,
+Atitianti, P. A. and Jarrett, J. (2026). Coups in Africa, 1952 to 2023, version 1.0 [dataset]. Zenodo.
+https://doi.org/10.5281/zenodo.25448314
 Powell, J. M. and Thyne, C. L. (2011). Global instances of coups from 1950 to 2010: A new dataset.
-Journal of Peace Research 48(2), 249-259.
+Journal of Peace Research 48(2), 249-259. https://doi.org/10.1177/0022343310397436
 Wang, L., Appiah-Kubi, M., Amoah, J., Atitianti, P. A. and Jarrett, J. (2027). Breaking bonds,
 building mistrust: how coups reshape social capital in Africa. World Development 209, 107553.
+https://doi.org/10.1016/j.worlddev.2026.107553
 
 LICENCE FOR THIS DATASET
 CC BY 4.0. Credit MAURC and Powell and Thyne (2011).
