@@ -30,8 +30,11 @@ NOTES
 - A project located in several regions is counted once in each region.
 
 HOW TO CITE
-MAURC (2026). Chinese Development Finance in Africa by Region (ADM1), version 1.0. MAFLO African
-Urban Research Center, Accra. https://www.maurc.net
+Please cite the dataset and its AidData source.
+Dataset:
+MAFLO African Urban Research Center (MAURC) and Appiah-Kubi, M. A. (2026). Chinese Development
+Finance in Africa by Region (ADM1), version 1.0 [dataset]. Zenodo.
+https://doi.org/10.5281/zenodo.25448308
 Source: Custer, S. et al. (2023). Tracking Chinese Development Finance: An Application of AidData's
 TUFF 3.0 Methodology. AidData at William & Mary. AidData (2023). Global Chinese Development Finance
 Dataset, Version 3.0.
