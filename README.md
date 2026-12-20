@@ -19,6 +19,8 @@ Cite the dataset and the paper it comes from. Each dataset has its own DOI:
 
 The papers behind each dataset are cited in its codebook (`README.txt`). The first release of all three datasets together stays on Zenodo as [doi:10.5281/zenodo.24715795](https://doi.org/10.5281/zenodo.24715795).
 
+Using the data in research, teaching or policy work? [Tell us how](https://mickey146g.github.io/maurc-data/use.html). It is optional, and downloads never need it.
+
 ## Licences
 
 MAURC datasets are released under CC BY 4.0, except the Chinese finance file, which keeps the ODC-By 1.0 licence of its AidData source.
