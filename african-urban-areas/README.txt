@@ -44,9 +44,13 @@ NOTES
   Lake Victoria), so their totals are much larger than the city proper.
 
 HOW TO CITE
-Appiah-Kubi, M. A. and Gyambibi, F. (2025). City size distribution of African countries: A spatial analysis using geospatial data. Cities 160, 105808.
-MAURC (2026). African Urban Areas Panel, version 1.0. MAFLO African Urban Research Center, Accra.
-https://www.maurc.net
+Please cite the dataset and the paper it comes from.
+Dataset:
+MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A. and Gyambibi, F. (2026). African
+Urban Areas Panel, version 1.0 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25448253
+Paper:
+Appiah-Kubi, M. A. and Gyambibi, F. (2025). City size distribution of African countries: A spatial
+analysis using geospatial data. Cities 160, 105808. https://doi.org/10.1016/j.cities.2025.105808
 
 SOURCES AND LICENCES
 - Africapolis 2020 (OECD/SWAC, 2023 edition). OECD terms allow copying, adapting and redistributing
