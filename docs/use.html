@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell us how you use MAURC data | MAURC</title>
+<meta name="description" content="Using MAURC open data in research, teaching or policy work? Tell us in two minutes. Optional: downloads never need this form.">
+<meta property="og:title" content="Tell us how you use MAURC data">
+<meta property="og:description" content="A two-minute, optional form for people who use MAURC open data on African cities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maps.css">
+<style>
+body{display:block;height:auto}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 48px}
+.wrap h1{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px}
+.wrap .lead{font-size:16px;margin:0 0 6px}
+.note{font-size:14px;color:var(--soft);background:var(--panel);border-radius:8px;padding:10px 14px;margin:14px 0 8px}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend,label.f{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:18px 0 6px;padding:0}
+.opt{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email],input[type=url],textarea,select{font:16px Onest,system-ui,sans-serif;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.checks label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:40px}
+.checks input{width:20px;height:20px;accent-color:var(--or)}
+.send{margin-top:24px;font:600 16px Onest,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--navy);color:#fff;cursor:pointer}
+.send:hover{background:#23257a}
+.after{display:none;margin-top:16px;font-size:14px;color:var(--soft)}
+.after.on{display:block}
+.err{color:#b3261e;font-size:14px;margin-top:10px;min-height:1em}
+textarea:focus-visible,input:focus-visible,select:focus-visible,.send:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://www.maurc.net/data-tools">MAURC <span>Data</span></a>
+  <nav><a href="index.html">All maps</a><a href="cities.html">Urban areas</a><a href="aid.html">Chinese finance</a><a href="coups.html">Coups</a><a href="use.html" aria-current="page">Tell us</a></nav>
+</header>
+<main class="wrap">
+  <h1>Tell us how you use MAURC data</h1>
+  <p class="lead">If you use our data in a paper, a thesis, a class or policy work, we would like to hear about it. It takes two minutes and helps us keep the data free and growing.</p>
+  <p class="note">This form is optional. Every dataset stays free to download with no sign-up. Pressing Send opens your own email with your answers filled in, addressed to info@maurc.net. Nothing is sent until you send that email.</p>
+
+  <form id="f" novalidate>
+    <fieldset class="checks">
+      <legend>Which data do you use?</legend>
+      <label><input type="checkbox" name="data" value="African Urban Areas Panel"> African Urban Areas Panel</label>
+      <label><input type="checkbox" name="data" value="Chinese Development Finance in Africa by Region"> Chinese Development Finance in Africa by Region</label>
+      <label><input type="checkbox" name="data" value="Coups in Africa, 1952 to 2023"> Coups in Africa, 1952 to 2023</label>
+      <label><input type="checkbox" name="data" value="Interactive maps"> The interactive maps</label>
+    </fieldset>
+
+    <label class="f" for="use">What do you use it for?</label>
+    <select id="use" name="use">
+      <option value="">Choose one</option>
+      <option>Research paper or working paper</option>
+      <option>Master's or PhD thesis</option>
+      <option>Teaching</option>
+      <option>Policy or government work</option>
+      <option>NGO or development project</option>
+      <option>Journalism</option>
+      <option>Other</option>
+    </select>
+
+    <label class="f" for="how">Tell us a little more <span class="opt">(optional)</span></label>
+    <textarea id="how" name="how" placeholder="For example: we use the urban areas panel to study city growth in Ghana and Nigeria."></textarea>
+
+    <label class="f" for="link">Link to your work <span class="opt">(optional)</span></label>
+    <input type="url" id="link" name="link" placeholder="https://doi.org/...">
+
+    <label class="f" for="name">Your name <span class="opt">(optional)</span></label>
+    <input type="text" id="name" name="name" autocomplete="name">
+
+    <label class="f" for="org">Institution or organisation <span class="opt">(optional)</span></label>
+    <input type="text" id="org" name="org" autocomplete="organization">
+
+    <label class="f" for="country">Country <span class="opt">(optional)</span></label>
+    <input type="text" id="country" name="country" autocomplete="country-name">
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="send" type="submit">Send</button>
+    <p class="after" id="after">Your email app should now be open with the message ready. If nothing opened, write to <a href="mailto:info@maurc.net">info@maurc.net</a> and paste your answers. Thank you.</p>
+  </form>
+
+  <p class="src">MAFLO African Urban Research Center (MAURC), Accra, Ghana · <a href="https://www.maurc.net/data-tools">maurc.net/data-tools</a> · <a href="https://github.com/mickey146g/maurc-data">Download the datasets</a></p>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var data = [].slice.call(document.querySelectorAll('input[name=data]:checked')).map(function (c) { return c.value; });
+  var use = document.getElementById('use').value;
+  var err = document.getElementById('err');
+  if (!data.length && !use) { err.textContent = 'Please tick at least one dataset or choose what you use it for.'; return; }
+  err.textContent = '';
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var lines = [
+    'Data used: ' + (data.join('; ') || 'not given'),
+    'Used for: ' + (use || 'not given'),
+    'More detail: ' + (v('how') || 'not given'),
+    'Link: ' + (v('link') || 'not given'),
+    'Name: ' + (v('name') || 'not given'),
+    'Institution: ' + (v('org') || 'not given'),
+    'Country: ' + (v('country') || 'not given')
+  ];
+  var subject = 'How I use MAURC data' + (use ? ': ' + use : '');
+  window.location.href = 'mailto:info@maurc.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  document.getElementById('after').classList.add('on');
+});
+</script>
+</body>
+</html>
