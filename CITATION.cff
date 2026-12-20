@@ -10,3 +10,13 @@ version: "1.0"
 date-released: "2026-12-02"
 url: "https://www.maurc.net/data-tools"
 license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25448253
+    description: "African Urban Areas Panel, version 1.0"
+  - type: doi
+    value: 10.5281/zenodo.25448308
+    description: "Chinese Development Finance in Africa by Region, version 1.0"
+  - type: doi
+    value: 10.5281/zenodo.25448314
+    description: "Coups in Africa, 1952 to 2023, version 1.0"

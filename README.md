@@ -11,8 +11,13 @@ Each folder holds the data as CSV files (the urban areas panel is zipped) and a 
 
 ## How to cite
 
-Cite the dataset and the paper it comes from. The citation for each dataset is in its codebook.
-All three datasets are archived on Zenodo: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24715795.svg)](https://doi.org/10.5281/zenodo.24715795) (release v1.0).
+Cite the dataset and the paper it comes from. Each dataset has its own DOI:
+
+- **African Urban Areas Panel**: MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A. and Gyambibi, F. (2026). African Urban Areas Panel, version 1.0 [dataset]. Zenodo. [https://doi.org/10.5281/zenodo.25448253](https://doi.org/10.5281/zenodo.25448253)
+- **Chinese Development Finance in Africa by Region**: MAFLO African Urban Research Center (MAURC) and Appiah-Kubi, M. A. (2026). Chinese Development Finance in Africa by Region (ADM1), version 1.0 [dataset]. Zenodo. [https://doi.org/10.5281/zenodo.25448308](https://doi.org/10.5281/zenodo.25448308)
+- **Coups in Africa, 1952 to 2023**: MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A., Wang, L., Amoah, J., Atitianti, P. A. and Jarrett, J. (2026). Coups in Africa, 1952 to 2023, version 1.0 [dataset]. Zenodo. [https://doi.org/10.5281/zenodo.25448314](https://doi.org/10.5281/zenodo.25448314)
+
+The papers behind each dataset are cited in its codebook (`README.txt`). The first release of all three datasets together stays on Zenodo as [doi:10.5281/zenodo.24715795](https://doi.org/10.5281/zenodo.24715795).
 
 ## Licences
 
