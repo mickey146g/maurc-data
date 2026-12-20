@@ -11,6 +11,80 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="maps.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "Coups in Africa, 1952 to 2023",
+ "identifier": "https://doi.org/10.5281/zenodo.25448314",
+ "url": "https://doi.org/10.5281/zenodo.25448314",
+ "version": "1.0",
+ "citation": "MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A., Wang, L., Amoah, J., Atitianti, P. A. and Jarrett, J. (2026). Coups in Africa, 1952 to 2023, version 1.0 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25448314",
+ "creator": [
+  {
+   "@type": "Organization",
+   "name": "MAFLO African Urban Research Center (MAURC)",
+   "url": "https://www.maurc.net"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Michael Akwasi",
+   "familyName": "Appiah-Kubi"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Linfeng",
+   "familyName": "Wang"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Joseph",
+   "familyName": "Amoah"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Philip Akrofi",
+   "familyName": "Atitianti"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Jeneshia",
+   "familyName": "Jarrett"
+  }
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "MAFLO African Urban Research Center (MAURC)",
+  "url": "https://www.maurc.net"
+ },
+ "isAccessibleForFree": true,
+ "spatialCoverage": {
+  "@type": "Place",
+  "name": "Africa"
+ },
+ "description": "Counts of successful coups and failed coup attempts in 45 African countries, 1952 to 2023, built from the Powell and Thyne list of coups.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "temporalCoverage": "1952/2023",
+ "keywords": [
+  "Africa",
+  "coups",
+  "coup attempts",
+  "political instability"
+ ],
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "contentUrl": "https://zenodo.org/records/25448314/files/maurc_coups_africa_country_totals_v1.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "contentUrl": "https://zenodo.org/records/25448314/files/maurc_coups_africa_country_decade_v1.csv"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -31,7 +105,7 @@
     <p class="small" style="margin-top:14px">Most affected</p>
     <ol class="top" id="top"></ol>
     <p class="proj">Projection: Equal Earth, the equal-area world map endorsed by the UN General Assembly's <a href="https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map">"Correct the Map" resolution</a> (4 September 2026), so every country appears at its true relative size.</p>
-    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/coups">MAURC Coups in Africa v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>, built from Powell and Thyne (2011), Global instances of coups, version 2024.10.30. Sudan's counts before 2011 cover today's South Sudan; Somalia's are shown over Somaliland too. Country borders: Natural Earth. The coup data feed our paper Wang, Appiah-Kubi et al. (2027), World Development 209, 107553.</div>
+    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/coups">MAURC Coups in Africa v1.0</a>, <a href="https://doi.org/10.5281/zenodo.25448314">doi:10.5281/zenodo.25448314</a>, built from Powell and Thyne (2011), Global instances of coups, version 2024.10.30. Sudan's counts before 2011 cover today's South Sudan; Somalia's are shown over Somaliland too. Country borders: Natural Earth. The coup data feed our paper Wang, Appiah-Kubi et al. (2027), World Development 209, 107553.<br><strong>How to cite:</strong> MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A., Wang, L., Amoah, J., Atitianti, P. A. and Jarrett, J. (2026). Coups in Africa, 1952 to 2023, version 1.0 [dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25448314">https://doi.org/10.5281/zenodo.25448314</a></div>
   </aside>
   <div id="map" role="region" aria-label="Map of coups in Africa"></div>
 </div>

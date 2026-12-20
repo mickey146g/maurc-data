@@ -11,6 +11,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="maps.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "Chinese Development Finance in Africa by Region",
+ "identifier": "https://doi.org/10.5281/zenodo.25448308",
+ "url": "https://doi.org/10.5281/zenodo.25448308",
+ "version": "1.0",
+ "citation": "MAFLO African Urban Research Center (MAURC) and Appiah-Kubi, M. A. (2026). Chinese Development Finance in Africa by Region (ADM1), version 1.0 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25448308",
+ "creator": [
+  {
+   "@type": "Organization",
+   "name": "MAFLO African Urban Research Center (MAURC)",
+   "url": "https://www.maurc.net"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Michael Akwasi",
+   "familyName": "Appiah-Kubi"
+  }
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "MAFLO African Urban Research Center (MAURC)",
+  "url": "https://www.maurc.net"
+ },
+ "isAccessibleForFree": true,
+ "spatialCoverage": {
+  "@type": "Place",
+  "name": "Africa"
+ },
+ "description": "Chinese government-backed development finance committed to African countries, 2000 to 2021, by first-level region (ADM1) and year, built from AidData's Global Chinese Development Finance Dataset 3.0.",
+ "license": "https://opendatacommons.org/licenses/by/1-0/",
+ "temporalCoverage": "2000/2021",
+ "keywords": [
+  "Africa",
+  "China",
+  "development finance",
+  "foreign aid",
+  "AidData",
+  "ADM1"
+ ],
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "contentUrl": "https://zenodo.org/records/25448308/files/maurc_chinese_finance_africa_adm1_year_v1.csv"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -33,7 +84,7 @@
     <p class="small" style="margin-top:14px" id="topL">Top regions</p>
     <ol class="top" id="top"></ol>
     <p class="proj">Projection: Equal Earth, the equal-area world map endorsed by the UN General Assembly's <a href="https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map">"Correct the Map" resolution</a> (4 September 2026), so every country appears at its true relative size.</p>
-    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/chinese-finance-adm1">MAURC Chinese Development Finance in Africa by Region v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>, built from AidData's Global Chinese Development Finance Dataset 3.0 (ODC-By 1.0). Commitments are in constant 2021 US dollars, shared equally across the regions where a project is located. Only projects that can be placed in a region appear, about half of all African projects, so national programmes are missing.</div>
+    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/chinese-finance-adm1">MAURC Chinese Development Finance in Africa by Region v1.0</a>, <a href="https://doi.org/10.5281/zenodo.25448308">doi:10.5281/zenodo.25448308</a>, built from AidData's Global Chinese Development Finance Dataset 3.0 (ODC-By 1.0). Commitments are in constant 2021 US dollars, shared equally across the regions where a project is located. Only projects that can be placed in a region appear, about half of all African projects, so national programmes are missing.<br><strong>How to cite:</strong> MAFLO African Urban Research Center (MAURC) and Appiah-Kubi, M. A. (2026). Chinese Development Finance in Africa by Region (ADM1), version 1.0 [dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25448308">https://doi.org/10.5281/zenodo.25448308</a></div>
   </aside>
   <div id="map" role="region" aria-label="Map of Chinese finance by region"></div>
 </div>

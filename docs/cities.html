@@ -11,6 +11,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="maps.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "African Urban Areas Panel",
+ "identifier": "https://doi.org/10.5281/zenodo.25448253",
+ "url": "https://doi.org/10.5281/zenodo.25448253",
+ "version": "1.0",
+ "citation": "MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A. and Gyambibi, F. (2026). African Urban Areas Panel, version 1.0 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25448253",
+ "creator": [
+  {
+   "@type": "Organization",
+   "name": "MAFLO African Urban Research Center (MAURC)",
+   "url": "https://www.maurc.net"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Michael Akwasi",
+   "familyName": "Appiah-Kubi"
+  },
+  {
+   "@type": "Person",
+   "givenName": "Florence",
+   "familyName": "Gyambibi"
+  }
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "MAFLO African Urban Research Center (MAURC)",
+  "url": "https://www.maurc.net"
+ },
+ "isAccessibleForFree": true,
+ "spatialCoverage": {
+  "@type": "Place",
+  "name": "Africa"
+ },
+ "description": "Population and night-time light for 7,549 Africapolis urban areas in 43 African countries, 2013 to 2021. Key: area_id, the Africapolis 2020 agglomeration ID.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "temporalCoverage": "2013/2021",
+ "keywords": [
+  "Africa",
+  "cities",
+  "urbanization",
+  "night-time lights",
+  "Africapolis",
+  "population"
+ ],
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "contentUrl": "https://zenodo.org/records/25448253/files/maurc_african_urban_areas_summary_v1.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "application/zip",
+   "contentUrl": "https://zenodo.org/records/25448253/files/maurc_african_urban_areas_panel_v1.zip"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -34,7 +95,7 @@
     <p class="small" style="margin-top:14px">Largest by population 2021</p>
     <ol class="top" id="top"></ol>
     <p class="proj">Projection: Equal Earth, the equal-area world map endorsed by the UN General Assembly's <a href="https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map">"Correct the Map" resolution</a> (4 September 2026), so every country appears at its true relative size.</p>
-    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/african-urban-areas">MAURC African Urban Areas Panel v1.0</a>, <a href="https://doi.org/10.5281/zenodo.24715795">doi:10.5281/zenodo.24715795</a>. Built from Africapolis (OECD/SWAC), GHS-POP R2023A (EC JRC) and annual VIIRS night lights (Colorado School of Mines). Population counts everyone inside the Africapolis boundary, which can run well beyond the city proper. Paper: Appiah-Kubi and Gyambibi (2025), Cities 160, 105808.</div>
+    <div class="src">Data: <a href="https://github.com/mickey146g/maurc-data/tree/main/african-urban-areas">MAURC African Urban Areas Panel v1.0</a>, <a href="https://doi.org/10.5281/zenodo.25448253">doi:10.5281/zenodo.25448253</a>. Built from Africapolis (OECD/SWAC), GHS-POP R2023A (EC JRC) and annual VIIRS night lights (Colorado School of Mines). Population counts everyone inside the Africapolis boundary, which can run well beyond the city proper. Paper: Appiah-Kubi and Gyambibi (2025), Cities 160, 105808.<br><strong>How to cite:</strong> MAFLO African Urban Research Center (MAURC), Appiah-Kubi, M. A. and Gyambibi, F. (2026). African Urban Areas Panel, version 1.0 [dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25448253">https://doi.org/10.5281/zenodo.25448253</a></div>
   </aside>
   <div id="map" role="region" aria-label="Map of African urban areas"></div>
 </div>
